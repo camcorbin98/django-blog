@@ -25,3 +25,9 @@
 
 2. To verify if we have issues/errors:
     -Both OS: python manage.py check
+
+3.When you finish a model and you django to detect changes and create migrations files (MODEL):
+    -Both OS: python manage.py makemigrations
+
+4. To apply those migrations against the database:
+    

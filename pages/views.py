@@ -4,6 +4,20 @@ from django.shortcuts import HttpResponse, render
 class HomePageView(TemplateView):
     template_name = "pagesTemplates/home.html"
 
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        print(context)
+        context["name"] = "Cameron Corbin"
+        context["email"] = "lrenteria@sdgku.edu"
+        context["address"] = "Something 444, AZ"
+        print(context)
+        return context
+
+    def printing_names(*args):
+        pass
+
+   
+
 
 class AboutPageView(TemplateView):
     template_name = "pagesTemplates/about.html"
