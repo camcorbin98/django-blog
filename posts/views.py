@@ -1,3 +1,4 @@
+from django.contrib.auth.mixins import LoginRequiredMixin
 from django.views.generic import (
     ListView,
     DetailView,
@@ -56,4 +57,21 @@ class PostDeleteView(DeleteView): # GET Request first -> Display a warning form
     model = Post
     # success_url attribute allow us to redirect the user to another view if the request was successful
     success_url = reverse_lazy("post_list")
+
+class PostDraftListView(LoginRequiredMixin, ListView):
+    template_name = "postsTemplates/drafts.html"
+    model = Post
+    context_object_name = "posts"
+
+    def get_queryset(self):
+        return Post.objects.filter(status__name="Draft")
+
+
+class PostArchivedListView(LoginRequiredMixin, ListView):
+    template_name = "postsTemplates/archived.html"
+    model = Post
+    context_object_name = "posts"
+
+    def get_queryset(self):
+        return Post.objects.filter(status__name="Archived")
 
