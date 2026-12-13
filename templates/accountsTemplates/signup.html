@@ -5,11 +5,12 @@
 {% endblock %}
 
 {% block content %}
-    <h1>Sign Up</h1>
+    <h1 class="mt-4">Sign Up</h1>
     <p>Create a new account!</p>
+
     <form method="post">
         {% csrf_token %}
         {{ form.as_p }}
-        <imput type="submit" value="Create" class="btn btn-success">
+        <input type="submit" value="Create Account" class="btn btn-success">
     </form>
 {% endblock %}

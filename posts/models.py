@@ -12,6 +12,7 @@ class Post(models.Model):
         User,
         on_delete=models.CASCADE
     )
+    
     status = models.ForeignKey(
         "Status",
         on_delete=models.PROTECT,
@@ -35,3 +36,12 @@ class Status(models.Model):
 
     def __str__(self):
         return self.name
+
+class Comment(models.Model):
+    post = models.ForeignKey(Post, on_delete=models.CASCADE)
+    author = models.ForeignKey(User, on_delete=models.CASCADE)
+    body = models.TextField()
+    created_on = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return f"Comment by {self.author}"

@@ -1,6 +1,5 @@
 from django.contrib import admin
-from .models import Post, Status
+from .models import Post, Status, Comment
 
-# Register your models here.
-admin.site.register([Post, Status])
+admin.site.register([Post, Status, Comment])
 

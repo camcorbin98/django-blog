@@ -6,7 +6,8 @@ from .views import (
     PostUpdateView,
     PostDeleteView,
     PostDraftListView,
-    PostArchivedListView
+    PostArchivedListView,
+    CommentCreateView
 )
 
 urlpatterns = [
@@ -17,4 +18,5 @@ urlpatterns = [
     path("delete/<int:pk>/", PostDeleteView.as_view(), name="post_delete"),
     path("drafts/", PostDraftListView.as_view(), name="post_drafts"),
     path("archived/", PostArchivedListView.as_view(), name="post_archived"),
+    path("<int:pk>/comment/", CommentCreateView.as_view(), name="comment_new"),
 ]
